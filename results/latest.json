@@ -1,7 +1,7 @@
 {
  "app": "TradeTrigger",
  "mode": "daily",
- "run_at": "2026-12-15T22:27:41+05:30",
+ "run_at": "2026-12-15T22:37:07+05:30",
  "data_date": "2026-12-15",
  "universe": 501,
  "scanned": 500,
