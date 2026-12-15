@@ -1,0 +1,52 @@
+{
+ "app": "TradeTrigger",
+ "mode": "backtest",
+ "backtest": true,
+ "run_at": "2026-12-15T22:43:51+05:30",
+ "data_date": "2026-09-22",
+ "universe": 501,
+ "scanned": 500,
+ "rsi_pass": 3,
+ "filters": {
+  "universe": [
+   "NIFTY500",
+   "FNO"
+  ],
+  "rsi_period": 14,
+  "monthly_rsi_min": 60,
+  "weekly_rsi_min": 60,
+  "daily_rsi_low": 35,
+  "daily_rsi_high": 45,
+  "market_cap_cr_min": 10000,
+  "pe_max": 35,
+  "sales_growth_min": 10,
+  "profit_growth_min": 10,
+  "debt_to_equity_max": 1,
+  "skip_debt_check_for_sectors": []
+ },
+ "matches": [
+  {
+   "symbol": "BAJAJ-AUTO",
+   "name": "Bajaj Auto Ltd.",
+   "sector": "Automobile and Auto Components",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 11363.0,
+   "change_pct": -0.85,
+   "rsi_d": 41.5,
+   "rsi_w": 61.9,
+   "rsi_m": 63.8,
+   "mcap_cr": 312260.0,
+   "pe": 24.2,
+   "sales_g": 22.6,
+   "profit_g": 46.7,
+   "de": 0.7,
+   "notes": [
+    "back-test: MCap & P/E scaled by price; growth & debt = latest figures"
+   ]
+  }
+ ],
+ "near_misses": []
+}

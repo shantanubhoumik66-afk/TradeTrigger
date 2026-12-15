@@ -1,0 +1,73 @@
+{
+ "app": "TradeTrigger",
+ "mode": "backtest",
+ "backtest": true,
+ "run_at": "2026-12-15T22:43:51+05:30",
+ "data_date": "2026-07-24",
+ "universe": 501,
+ "scanned": 500,
+ "rsi_pass": 5,
+ "filters": {
+  "universe": [
+   "NIFTY500",
+   "FNO"
+  ],
+  "rsi_period": 14,
+  "monthly_rsi_min": 60,
+  "weekly_rsi_min": 60,
+  "daily_rsi_low": 35,
+  "daily_rsi_high": 45,
+  "market_cap_cr_min": 10000,
+  "pe_max": 35,
+  "sales_growth_min": 10,
+  "profit_growth_min": 10,
+  "debt_to_equity_max": 1,
+  "skip_debt_check_for_sectors": []
+ },
+ "matches": [
+  {
+   "symbol": "HFCL",
+   "name": "HFCL Ltd.",
+   "sector": "Telecommunication",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 196.67,
+   "change_pct": -4.91,
+   "rsi_d": 44.3,
+   "rsi_w": 71.8,
+   "rsi_m": 74.3,
+   "mcap_cr": 30095.0,
+   "pe": 34.3,
+   "sales_g": 21.5,
+   "profit_g": 75.7,
+   "de": 0.34,
+   "notes": [
+    "back-test: MCap & P/E scaled by price; growth & debt = latest figures"
+   ]
+  },
+  {
+   "symbol": "OFSS",
+   "name": "Oracle Financial Services Software Ltd.",
+   "sector": "Information Technology",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 10652.0,
+   "change_pct": -1.76,
+   "rsi_d": 44.6,
+   "rsi_w": 62.4,
+   "rsi_m": 64.8,
+   "mcap_cr": 92841.0,
+   "pe": 26.1,
+   "sales_g": 12.1,
+   "profit_g": 10.9,
+   "de": 0.0,
+   "notes": [
+    "back-test: MCap & P/E scaled by price; growth & debt = latest figures"
+   ]
+  }
+ ],
+ "near_misses": []
+}

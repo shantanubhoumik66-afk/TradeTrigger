@@ -1,0 +1,51 @@
+{
+ "app": "TradeTrigger",
+ "mode": "backtest",
+ "backtest": true,
+ "run_at": "2026-12-15T22:43:51+05:30",
+ "data_date": "2026-07-30",
+ "universe": 501,
+ "scanned": 500,
+ "rsi_pass": 7,
+ "filters": {
+  "universe": [
+   "NIFTY500",
+   "FNO"
+  ],
+  "rsi_period": 14,
+  "monthly_rsi_min": 60,
+  "weekly_rsi_min": 60,
+  "daily_rsi_low": 35,
+  "daily_rsi_high": 45,
+  "market_cap_cr_min": 10000,
+  "pe_max": 35,
+  "sales_growth_min": 10,
+  "profit_growth_min": 10,
+  "debt_to_equity_max": 1,
+  "skip_debt_check_for_sectors": []
+ },
+ "matches": [
+  {
+   "symbol": "HFCL",
+   "name": "HFCL Ltd.",
+   "sector": "Telecommunication",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 184.52,
+   "change_pct": -4.58,
+   "rsi_d": 39.1,
+   "rsi_w": 65.0,
+   "rsi_m": 70.0,
+   "mcap_cr": 28236.0,
+   "pe": 32.2,
+   "sales_g": 21.5,
+   "profit_g": 75.7,
+   "de": 0.34,
+   "notes": [
+    "back-test: MCap & P/E scaled by price; growth & debt = latest figures"
+   ]
+  }
+ ],
+ "near_misses": []
+}

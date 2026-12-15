@@ -1,0 +1,29 @@
+{
+ "app": "TradeTrigger",
+ "mode": "backtest",
+ "backtest": true,
+ "run_at": "2026-12-15T22:43:51+05:30",
+ "data_date": "2026-07-08",
+ "universe": 501,
+ "scanned": 500,
+ "rsi_pass": 5,
+ "filters": {
+  "universe": [
+   "NIFTY500",
+   "FNO"
+  ],
+  "rsi_period": 14,
+  "monthly_rsi_min": 60,
+  "weekly_rsi_min": 60,
+  "daily_rsi_low": 35,
+  "daily_rsi_high": 45,
+  "market_cap_cr_min": 10000,
+  "pe_max": 35,
+  "sales_growth_min": 10,
+  "profit_growth_min": 10,
+  "debt_to_equity_max": 1,
+  "skip_debt_check_for_sectors": []
+ },
+ "matches": [],
+ "near_misses": []
+}
