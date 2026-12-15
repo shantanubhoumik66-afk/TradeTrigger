@@ -56,6 +56,10 @@
   .links a:hover{border-color:var(--acc2)}
   .tags{display:flex;gap:4px;margin-top:4px}
   .tag{font-size:10px;padding:1px 6px;border-radius:5px;background:#16213a;color:#9fb3d9}
+  .fno{font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:1px 7px;border-radius:6px;
+       background:linear-gradient(135deg,#f59e0b,#f97316);color:#1a0d00;box-shadow:0 0 10px #f59e0b55}
+  .sym .fno{margin-left:7px;vertical-align:3px}
+  .hs em.fno{font-style:normal;margin-left:5px;padding:0 5px;font-size:9.5px;box-shadow:none;vertical-align:1px}
   .fail{margin-top:8px;font-size:12px;color:var(--warn)}
   .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--mut)}
   .week{display:flex;flex-wrap:wrap;gap:8px}
@@ -92,7 +96,9 @@
   .sel{outline:2px solid var(--acc2)}
   @media (max-width:640px){.hrow{grid-template-columns:96px 1fr}}
   footer{color:var(--mut);font-size:12px;margin-top:36px;line-height:1.6}
-  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .fnotoggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;
+       background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
   @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} .logo{font-size:19px}}
 </style>
 </head>
@@ -101,6 +107,7 @@
   <header>
     <div class="logo"><div class="dot">⚡</div><div>TradeTrigger<small>Nifty 500 + F&amp;O scanner</small></div></div>
     <div class="tools">
+      <label class="fnotoggle"><input type="checkbox" id="fnoonly"> <span class="fno">F&amp;O</span> only</label>
       <input id="q" placeholder="Search symbol…" size="14">
       <select id="date" title="Scan date"></select>
     </div>
@@ -134,6 +141,8 @@
 const $ = id => document.getElementById(id);
 const f = (v, d = 1, s = "") => v === null || v === undefined ? "–" : Number(v).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
 let data = null, summary = null, latestMap = {};
+const isFno = s => (s.groups || []).includes("FNO") || s.fno === true;
+const fnoOnly = () => $("fnoonly").checked;
 
 async function getJSON(p){ const r = await fetch(p + "?t=" + Date.now()); if(!r.ok) throw new Error(r.status); return r.json(); }
 
@@ -163,7 +172,7 @@ function openDay(d){
 function renderHist(){
   if(!summary) return;
   const only = $("onlyhits").checked, q = $("q").value.trim().toUpperCase();
-  let days = summary.days;
+  let days = summary.days.map(d => ({...d, matches: d.matches.filter(m => !fnoOnly() || m.fno)}));
   const hitDays = days.filter(d => d.matches.length);
   const nStocks = new Set(hitDays.flatMap(d => d.matches.map(m => m.symbol))).size;
   $("hstat").textContent = days.length ? `${hitDays.length} of ${days.length} days had matches · ${nStocks} different stocks` : "";
@@ -174,7 +183,7 @@ function renderHist(){
     const dd = new Date(d.date + "T00:00");
     const chips = d.matches.length ? d.matches.map(m => {
       const c = m.since_pct;
-      return `<span><b>${m.symbol}</b>₹${f(m.price,2)} <span class="${c>=0?"up":"dn"}" style="border:0;padding:0;background:none">${c===null||c===undefined?"":(c>=0?"+":"")+f(c,1,"%")}</span></span>`;
+      return `<span><b>${m.symbol}${m.fno ? `<em class="fno">F&amp;O</em>` : ""}</b>₹${f(m.price,2)} <span class="${c>=0?"up":"dn"}" style="border:0;padding:0;background:none">${c===null||c===undefined?"":(c>=0?"+":"")+f(c,1,"%")}</span></span>`;
     }).join("") : `<span class="none">No match</span>`;
     return `<div class="hrow"><div class="hdate" onclick="openDay('${d.date}')">${dd.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
       <small>${dd.toLocaleDateString("en-IN",{weekday:"long"})}${d.backtest?" · back-test":""}</small></div><div class="hs">${chips}</div></div>`;
@@ -207,8 +216,8 @@ function card(s, isMatch){
   const chg = s.change_pct;
   return `<div class="card ${isMatch ? "match" : ""}">
     <div class="top">
-      <div><div class="sym">${s.symbol}</div><div class="nm" title="${s.name}">${s.name}</div>
-        <div class="tags">${(s.groups||[]).map(g=>`<span class="tag">${g==="FNO"?"F&O":"N500"}</span>`).join("")}</div></div>
+      <div><div class="sym">${s.symbol}${isFno(s) ? `<span class="fno">F&amp;O</span>` : ""}</div><div class="nm" title="${s.name}">${s.name}</div>
+        <div class="tags">${(s.groups||[]).includes("NIFTY500") ? `<span class="tag">Nifty 500</span>` : ""}</div></div>
       <div class="px">₹${f(s.price,2)}<div class="${chg>=0?"up":"dn"}" style="font-size:12px">${chg>=0?"▲":"▼"} ${f(Math.abs(chg),2,"%")}</div></div>
     </div>
     <div class="rsis">${rsiBox("RSI Daily", s.rsi_d)}${rsiBox("RSI Weekly", s.rsi_w)}${rsiBox("RSI Monthly", s.rsi_m)}</div>
@@ -247,7 +256,7 @@ function render(){
   ].map(([l,v,c]) => `<div class="stat ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
   $("chips").innerHTML = chips(d.filters);
   const q = $("q").value.trim().toUpperCase();
-  const m = d.matches.filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
+  const m = d.matches.filter(s => (!q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q)) && (!fnoOnly() || isFno(s)));
   $("mcount").textContent = m.length + " stock" + (m.length === 1 ? "" : "s");
   $("matches").innerHTML = m.length ? m.map(s => card(s, true)).join("") : `<div class="empty">No stock matched all 8 rules on this day.</div>`;
   const wk = d.week_counts || [];
@@ -257,6 +266,7 @@ function render(){
 
 $("q").oninput = () => { data && render(); renderHist(); };
 $("onlyhits").onchange = renderHist;
+$("fnoonly").onchange = () => { data && render(); renderHist(); };
 init();
 </script>
 </body>

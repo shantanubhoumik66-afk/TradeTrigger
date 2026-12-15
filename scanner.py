@@ -452,6 +452,7 @@ def write_index_and_summary(latest_prices):
             lp = latest_prices.get(m["symbol"])
             since = (lp / m["price"] - 1) * 100 if lp and m.get("price") else None
             rows.append({"symbol": m["symbol"], "price": m.get("price"),
+                         "fno": "FNO" in (m.get("groups") or []),
                          "latest": clean(lp), "since_pct": clean(since)})
         days.append({"date": d["data_date"], "backtest": bool(d.get("backtest")),
                      "matches": rows})
