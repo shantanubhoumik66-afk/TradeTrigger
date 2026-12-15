@@ -434,11 +434,32 @@ def run(mode, force=False):
     # save
     save_json(os.path.join(RESULTS, "latest.json"), res)
     save_json(os.path.join(HISTORY, f"{data_date}.json"), res)
-    idx = sorted({f[:-5] for f in os.listdir(HISTORY) if f.endswith(".json")}, reverse=True)
-    save_json(os.path.join(RESULTS, "index.json"), {"dates": idx})
+    write_index_and_summary({sym: t["price"] for sym, t in techs.items()})
 
     log(f"Done: {len(matches)} matches, {len(near)} near misses")
     return res
+
+
+def write_index_and_summary(latest_prices):
+    """index.json (dates for the menu) + summary.json (every past day's matches,
+    with the % move from the match-day close to the latest close)."""
+    days = []
+    for fn in sorted((f for f in os.listdir(HISTORY) if f.endswith(".json")), reverse=True):
+        with open(os.path.join(HISTORY, fn), encoding="utf-8") as f:
+            d = json.load(f)
+        rows = []
+        for m in d.get("matches", []):
+            lp = latest_prices.get(m["symbol"])
+            since = (lp / m["price"] - 1) * 100 if lp and m.get("price") else None
+            rows.append({"symbol": m["symbol"], "price": m.get("price"),
+                         "latest": clean(lp), "since_pct": clean(since)})
+        days.append({"date": d["data_date"], "backtest": bool(d.get("backtest")),
+                     "matches": rows})
+    save_json(os.path.join(RESULTS, "index.json"),
+              {"dates": [x["date"] for x in days],
+               "backtest": [x["date"] for x in days if x["backtest"]]})
+    save_json(os.path.join(RESULTS, "summary.json"),
+              {"updated": dt.datetime.now(IST).isoformat(timespec="seconds"), "days": days})
 
 
 def week_counts(data_date):

@@ -25,6 +25,16 @@ To change a rule, open `config.json` on GitHub, click the ✏️ pencil, edit th
 
 GitHub can start scheduled runs 5–20 minutes late when it is busy.
 
+## Past matches (back-test)
+The **Past matches** section lists every past trading day with the stocks that matched all rules, and how much each one has moved since then. Click a date to open that day.
+
+To build or extend the history, go to **Actions → TradeTrigger back-test → Run workflow** and enter the number of days (120 = about 6 months, 250 = about 1 year). Days that already have a real daily scan are kept as they are.
+
+How the back-test handles each rule:
+- **RSI rules:** exact. They use only the prices known on that day, with the week and month still running, just like the live scan.
+- **Market cap and P/E:** adjusted to that day's price.
+- **Sales growth, profit growth and debt/equity:** the latest reported figures, because Yahoo has no history of these. A stock that recently changed on these could show a slightly different result than a scan on that day would have.
+
 ## One-time setup
 
 ### 1. Upload the files

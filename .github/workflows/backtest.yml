@@ -1,0 +1,37 @@
+name: TradeTrigger back-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many past trading days to scan (120 = about 6 months, 250 = about 1 year)"
+        default: "120"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run back-test
+        run: python backtest.py --days "${{ github.event.inputs.days }}"
+      - name: Save results to the app
+        run: |
+          git config user.name "TradeTrigger bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results data
+          git diff --cached --quiet || git commit -m "Back-test results $(date -u +%F)"
+          git push
