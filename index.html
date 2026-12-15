@@ -61,6 +61,20 @@
   .week{display:flex;flex-wrap:wrap;gap:8px}
   .week span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
   .week b{color:var(--acc)}
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 8px}
+  .fstep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
+  .fstep b{font-size:20px;font-variant-numeric:tabular-nums;display:block}
+  .fstep span{font-size:11.5px;color:var(--mut)}
+  .fstep .fb{height:4px;border-radius:4px;background:#1a2234;margin-top:6px;overflow:hidden}
+  .fstep .fb div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+  th{color:var(--mut);font-weight:600;font-size:12px;background:#0b1019}
+  th:first-child,td:first-child{text-align:left}
+  td a{color:var(--txt);text-decoration:none;font-weight:700} td a:hover{color:var(--acc2)}
+  .tbl{overflow-x:auto;border-radius:14px}
+  .need{color:var(--warn)}
+  @media (max-width:640px){.funnel{grid-template-columns:repeat(2,1fr)} .hide-s{display:none}}
   footer{color:var(--mut);font-size:12px;margin-top:36px;line-height:1.6}
   .tools{display:flex;gap:8px;flex-wrap:wrap}
   @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} .logo{font-size:19px}}
@@ -80,6 +94,9 @@
   <div class="stats" id="stats"></div>
   <div class="chips" id="chips"></div>
 
+  <h2>🔻 Rule funnel <span class="n">how many stocks pass each RSI rule</span></h2>
+  <div class="funnel" id="funnel"></div>
+
   <h2>✅ Passed all filters <span class="n" id="mcount"></span></h2>
   <div id="matches" class="grid"></div>
 
@@ -90,6 +107,9 @@
 
   <h2>👀 Near misses <span class="n">RSI setup OK, failed a fundamental rule</span></h2>
   <div id="near" class="grid"></div>
+
+  <h2>⏳ Almost there <span class="n">Monthly &amp; weekly RSI OK — waiting for daily RSI to reach the band</span></h2>
+  <div id="almost"></div>
 
   <footer>
     Prices and fundamentals: Yahoo Finance (via yfinance). Stock lists: NSE. RSI is Wilder's 14-period;
@@ -185,6 +205,19 @@ function render(){
   $("mcount").textContent = m.length + " stock" + (m.length === 1 ? "" : "s");
   $("matches").innerHTML = m.length ? m.map(s => card(s, true)).join("") : `<div class="empty">No stock met every rule on this day.</div>`;
   $("near").innerHTML = n.length ? n.map(s => card(s, false)).join("") : `<div class="empty">None.</div>`;
+  const fu = d.funnel;
+  if(fu){
+    const c = d.filters, tot = d.scanned || 1;
+    const steps = [["Monthly RSI > "+c.monthly_rsi_min, fu.monthly], ["Weekly RSI > "+c.weekly_rsi_min, fu.weekly],
+      ["Daily RSI "+c.daily_rsi_low+"–"+c.daily_rsi_high, fu.daily], ["Monthly + Weekly", fu.monthly_weekly], ["All 3 RSI rules", fu.all_rsi]];
+    $("funnel").innerHTML = steps.map(([l,v]) => `<div class="fstep"><b>${v}</b><span>${l}</span><div class="fb"><div style="width:${Math.round(100*v/tot)}%"></div></div></div>`).join("");
+  } else $("funnel").innerHTML = "";
+  const al = (d.almost || []).filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
+  $("almost").innerHTML = al.length ? `<div class="tbl"><table><tr><th>Stock</th><th>Price</th><th class="hide-s">Chg</th><th>RSI D</th><th>RSI W</th><th>RSI M</th><th>Daily RSI gap</th></tr>` +
+    al.map(s => `<tr><td><a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s.symbol)}">${s.symbol}</a></td>
+      <td>₹${f(s.price,2)}</td><td class="hide-s ${s.change_pct>=0?"up":"dn"}">${f(s.change_pct,2,"%")}</td>
+      <td class="need">${f(s.rsi_d)}</td><td>${f(s.rsi_w)}</td><td>${f(s.rsi_m)}</td><td class="need">${f(s.gap)} pts</td></tr>`).join("") + `</table></div>`
+    : `<div class="empty">None.</div>`;
   const wk = d.week_counts || [];
   $("weekbox").hidden = !wk.length;
   $("week").innerHTML = wk.map(([s,c]) => `<span>${s} <b>×${c}</b></span>`).join("");

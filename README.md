@@ -2,7 +2,7 @@
 
 TradeTrigger scans the Nifty 500 and F&O stocks with your rules every market day. The filtered stocks appear in the web app, and no alerts are sent.
 
-**App:** https://shantanubhoumik66-afk.github.io/tradetrigger/
+**App:** https://shantanubhoumik66-afk.github.io/TradeTrigger/
 
 ## Rules (a stock must pass all of them)
 | Rule | Value |

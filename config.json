@@ -1,6 +1,6 @@
 {
   "app_name": "TradeTrigger",
-  "app_url": "https://shantanubhoumik66-afk.github.io/tradetrigger/",
+  "app_url": "https://shantanubhoumik66-afk.github.io/TradeTrigger/",
   "universe": ["NIFTY500", "FNO"],
 
   "rsi_period": 14,

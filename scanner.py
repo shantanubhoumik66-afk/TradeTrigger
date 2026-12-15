@@ -128,7 +128,7 @@ def get_universe(cfg):
             col = "SYMBOL" if "SYMBOL" in df.columns else df.columns[1]
             for s in df[col].astype(str):
                 s = s.strip().upper()
-                if s and s not in INDEX_NAMES and re.fullmatch(r"[A-Z0-9&\-]+", s):
+                if s and s not in INDEX_NAMES and not s.startswith("NIFTY") and re.fullmatch(r"[A-Z0-9&\-]+", s):
                     syms.append(s)
         if syms:
             groups["FNO"] = sorted(set(syms))
@@ -365,6 +365,26 @@ def run(mode, force=False):
     tech_pass = {s: t for s, t in techs.items() if not tech_checks(t, cfg)}
     log(f"Passed RSI filters: {len(tech_pass)}")
 
+    # How many stocks pass each RSI rule (shown in the app as a funnel)
+    lo, hi = cfg["daily_rsi_low"], cfg["daily_rsi_high"]
+    m_ok = {s for s, t in techs.items() if t["rsi_m"] > cfg["monthly_rsi_min"]}
+    w_ok = {s for s, t in techs.items() if t["rsi_w"] > cfg["weekly_rsi_min"]}
+    d_ok = {s for s, t in techs.items() if lo <= t["rsi_d"] <= hi}
+    funnel = {"monthly": len(m_ok), "weekly": len(w_ok), "daily": len(d_ok),
+              "monthly_weekly": len(m_ok & w_ok), "all_rsi": len(tech_pass)}
+    log(f"Funnel: {funnel}")
+
+    # "Almost there": monthly & weekly OK, daily RSI closest to the band
+    def gap(v):
+        return 0 if lo <= v <= hi else (lo - v if v < lo else v - hi)
+    almost = []
+    for s in sorted(m_ok & w_ok - set(tech_pass), key=lambda s: gap(techs[s]["rsi_d"]))[:20]:
+        t = techs[s]
+        almost.append({"symbol": s, "name": names.get(s, s), "groups": member.get(s, []),
+                       "price": clean(t["price"]), "change_pct": clean(t["change_pct"]),
+                       "rsi_d": clean(t["rsi_d"], 1), "rsi_w": clean(t["rsi_w"], 1),
+                       "rsi_m": clean(t["rsi_m"], 1), "gap": clean(gap(t["rsi_d"]), 1)})
+
     # Step 2: fundamentals only for stocks that passed the chart filters
     matches, near = [], []
     for i, (sym, t) in enumerate(sorted(tech_pass.items()), 1):
@@ -405,6 +425,7 @@ def run(mode, force=False):
         "rsi_pass": len(tech_pass), "filters": {k: v for k, v in cfg.items()
                                                  if k not in ("app_url", "app_name")},
         "matches": matches, "near_misses": near,
+        "funnel": funnel, "almost": almost,
     }
     # how many days each stock passed during the last 7 days (shown in the app)
     save_json(os.path.join(HISTORY, f"{data_date}.json"), res)
