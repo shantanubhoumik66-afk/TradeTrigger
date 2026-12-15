@@ -22,7 +22,7 @@
   select,input{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;
        padding:9px 12px;font:inherit}
   .meta{color:var(--mut);font-size:13px;margin:14px 0 4px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
   .stat span{color:var(--mut);font-size:12px}
@@ -94,22 +94,13 @@
   <div class="stats" id="stats"></div>
   <div class="chips" id="chips"></div>
 
-  <h2>🔻 Rule funnel <span class="n">how many stocks pass each RSI rule</span></h2>
-  <div class="funnel" id="funnel"></div>
-
-  <h2>✅ Passed all filters <span class="n" id="mcount"></span></h2>
+  <h2>✅ Stocks matching ALL your rules <span class="n" id="mcount"></span></h2>
   <div id="matches" class="grid"></div>
 
   <div id="weekbox" hidden>
-    <h2>🔁 Repeat signals <span class="n">days each stock passed in the last 7 days</span></h2>
+    <h2>🔁 Repeat matches <span class="n">days each stock matched all rules in the last 7 days</span></h2>
     <div class="week" id="week"></div>
   </div>
-
-  <h2>👀 Near misses <span class="n">RSI setup OK, failed a fundamental rule</span></h2>
-  <div id="near" class="grid"></div>
-
-  <h2>⏳ Almost there <span class="n">Monthly &amp; weekly RSI OK — waiting for daily RSI to reach the band</span></h2>
-  <div id="almost"></div>
 
   <footer>
     Prices and fundamentals: Yahoo Finance (via yfinance). Stock lists: NSE. RSI is Wilder's 14-period;
@@ -189,35 +180,20 @@ function render(){
   if(d.pending){
     $("meta").innerHTML = "Waiting for the first scan. Run it from the <b>Actions</b> tab on GitHub, or wait for 4:15 PM IST on a market day.";
     $("stats").innerHTML = ""; $("matches").innerHTML = `<div class="empty">No results yet.</div>`;
-    $("near").innerHTML = ""; $("chips").innerHTML = d.filters ? chips(d.filters) : ""; return;
+    $("chips").innerHTML = d.filters ? chips(d.filters) : ""; return;
   }
   const dd = new Date(d.data_date + "T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
   const ra = new Date(d.run_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
   $("meta").innerHTML = `Market data of <b>${dd}</b> · ran ${ra} IST`;
   $("stats").innerHTML = [
     ["Stocks in list", d.universe], ["Scanned", d.scanned],
-    ["Passed RSI rules", d.rsi_pass], ["Passed all rules", d.matches.length, "hi"]
+    ["Matching all 8 rules", d.matches.length, "hi"]
   ].map(([l,v,c]) => `<div class="stat ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
   $("chips").innerHTML = chips(d.filters);
   const q = $("q").value.trim().toUpperCase();
   const m = d.matches.filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
-  const n = d.near_misses.filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
   $("mcount").textContent = m.length + " stock" + (m.length === 1 ? "" : "s");
-  $("matches").innerHTML = m.length ? m.map(s => card(s, true)).join("") : `<div class="empty">No stock met every rule on this day.</div>`;
-  $("near").innerHTML = n.length ? n.map(s => card(s, false)).join("") : `<div class="empty">None.</div>`;
-  const fu = d.funnel;
-  if(fu){
-    const c = d.filters, tot = d.scanned || 1;
-    const steps = [["Monthly RSI > "+c.monthly_rsi_min, fu.monthly], ["Weekly RSI > "+c.weekly_rsi_min, fu.weekly],
-      ["Daily RSI "+c.daily_rsi_low+"–"+c.daily_rsi_high, fu.daily], ["Monthly + Weekly", fu.monthly_weekly], ["All 3 RSI rules", fu.all_rsi]];
-    $("funnel").innerHTML = steps.map(([l,v]) => `<div class="fstep"><b>${v}</b><span>${l}</span><div class="fb"><div style="width:${Math.round(100*v/tot)}%"></div></div></div>`).join("");
-  } else $("funnel").innerHTML = "";
-  const al = (d.almost || []).filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
-  $("almost").innerHTML = al.length ? `<div class="tbl"><table><tr><th>Stock</th><th>Price</th><th class="hide-s">Chg</th><th>RSI D</th><th>RSI W</th><th>RSI M</th><th>Daily RSI gap</th></tr>` +
-    al.map(s => `<tr><td><a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s.symbol)}">${s.symbol}</a></td>
-      <td>₹${f(s.price,2)}</td><td class="hide-s ${s.change_pct>=0?"up":"dn"}">${f(s.change_pct,2,"%")}</td>
-      <td class="need">${f(s.rsi_d)}</td><td>${f(s.rsi_w)}</td><td>${f(s.rsi_m)}</td><td class="need">${f(s.gap)} pts</td></tr>`).join("") + `</table></div>`
-    : `<div class="empty">None.</div>`;
+  $("matches").innerHTML = m.length ? m.map(s => card(s, true)).join("") : `<div class="empty">No stock matched all 8 rules on this day.</div>`;
   const wk = d.week_counts || [];
   $("weekbox").hidden = !wk.length;
   $("week").innerHTML = wk.map(([s,c]) => `<span>${s} <b>×${c}</b></span>`).join("");

@@ -44,7 +44,7 @@ Go to **Actions**, open **TradeTrigger scan** and click **Run workflow**. The fi
 
 ## Notes on data
 - Fundamentals come from Yahoo Finance. Sales and profit growth use the latest full financial year against the year before. If that is missing, the scan uses the latest quarter's YoY figure.
-- Some Indian stocks have missing or old figures on Yahoo. These stocks appear under **Near misses** marked "n/a", so you can check them on Screener.
+- A stock with missing figures on Yahoo is not shown, because it cannot be confirmed against every rule.
 - Banks and NBFCs usually fail **D/E < 1**, because deposits and borrowings count as debt. To skip the debt rule for them, set
   `"skip_debt_check_for_sectors": ["Financial Services"]` in `config.json`.
 
