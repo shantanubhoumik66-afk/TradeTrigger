@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeTrigger</title>
+<meta name="theme-color" content="#07090f">
+<style>
+  :root{--bg:#07090f;--card:#0f1420;--line:#1c2436;--txt:#e6ebf5;--mut:#8a95ab;
+        --acc:#00e5a0;--acc2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#0d2a26 0,transparent 60%),
+       radial-gradient(900px 500px at 110% 0,#0b1d33 0,transparent 55%),var(--bg);
+       color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.3px}
+  .logo .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+       background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04120d;font-size:18px;
+       box-shadow:0 0 22px #00e5a055}
+  .logo small{display:block;font-weight:500;font-size:12px;color:var(--mut);letter-spacing:0}
+  select,input{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;
+       padding:9px 12px;font:inherit}
+  .meta{color:var(--mut);font-size:13px;margin:14px 0 4px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--mut);font-size:12px}
+  .stat.hi{border-color:#00e5a055;box-shadow:0 0 0 1px #00e5a022 inset,0 0 24px #00e5a018}
+  .stat.hi b{color:var(--acc)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#121a2a;border:1px solid var(--line);color:#c5cee0}
+  h2{font-size:16px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h2 .n{font-size:12px;color:var(--mut);font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+  .card.match{border-color:#00e5a044}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .sym{font-weight:800;font-size:17px}
+  .nm{color:var(--mut);font-size:12px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .px{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .up{color:var(--acc)} .dn{color:var(--bad)}
+  .rsis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px}
+  .rsi{background:#0a0f19;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+  .rsi i{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+  .rsi b{font-variant-numeric:tabular-nums}
+  .bar{height:4px;border-radius:4px;background:#1a2234;margin-top:5px;overflow:hidden}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+  .fund{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:12px;text-align:center}
+  .fund i{display:block;font-style:normal;color:var(--mut);font-size:10.5px}
+  .fund b{font-variant-numeric:tabular-nums;font-weight:600}
+  .fund .ko b{color:var(--bad)}
+  .links{display:flex;gap:8px;margin-top:12px}
+  .links a{flex:1;text-align:center;font-size:12px;padding:7px;border-radius:9px;text-decoration:none;
+       color:var(--txt);background:#121a2a;border:1px solid var(--line)}
+  .links a:hover{border-color:var(--acc2)}
+  .tags{display:flex;gap:4px;margin-top:4px}
+  .tag{font-size:10px;padding:1px 6px;border-radius:5px;background:#16213a;color:#9fb3d9}
+  .fail{margin-top:8px;font-size:12px;color:var(--warn)}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--mut)}
+  .week{display:flex;flex-wrap:wrap;gap:8px}
+  .week span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+  .week b{color:var(--acc)}
+  footer{color:var(--mut);font-size:12px;margin-top:36px;line-height:1.6}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} .logo{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><div class="dot">⚡</div><div>TradeTrigger<small>Nifty 500 + F&amp;O scanner</small></div></div>
+    <div class="tools">
+      <input id="q" placeholder="Search symbol…" size="14">
+      <select id="date" title="Scan date"></select>
+    </div>
+  </header>
+
+  <div class="meta" id="meta">Loading…</div>
+  <div class="stats" id="stats"></div>
+  <div class="chips" id="chips"></div>
+
+  <h2>✅ Passed all filters <span class="n" id="mcount"></span></h2>
+  <div id="matches" class="grid"></div>
+
+  <div id="weekbox" hidden>
+    <h2>🔁 Repeat signals <span class="n">days each stock passed in the last 7 days</span></h2>
+    <div class="week" id="week"></div>
+  </div>
+
+  <h2>👀 Near misses <span class="n">RSI setup OK, failed a fundamental rule</span></h2>
+  <div id="near" class="grid"></div>
+
+  <footer>
+    Prices and fundamentals: Yahoo Finance (via yfinance). Stock lists: NSE. RSI is Wilder's 14-period;
+    the current week and month count as running candles, as on a live chart.<br>
+    Change the rules by editing <b>config.json</b> in the GitHub repo. Screening tool only — not investment advice.
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const f = (v, d = 1, s = "") => v === null || v === undefined ? "–" : Number(v).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d}) + s;
+let data = null;
+
+async function getJSON(p){ const r = await fetch(p + "?t=" + Date.now()); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+async function init(){
+  try{
+    const idx = await getJSON("results/index.json");
+    const sel = $("date");
+    (idx.dates || []).forEach(d => { const o = document.createElement("option"); o.value = d;
+      o.textContent = new Date(d + "T00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); sel.appendChild(o); });
+    sel.onchange = () => load("results/history/" + sel.value + ".json");
+    if(!(idx.dates || []).length) sel.hidden = true;
+  }catch(e){ $("date").hidden = true; }
+  load("results/latest.json");
+}
+
+async function load(path){
+  try{ data = await getJSON(path); }
+  catch(e){ $("meta").textContent = "Could not load results."; return; }
+  render();
+}
+
+function chips(c){
+  return [
+    `MCap &gt; ${f(c.market_cap_cr_min,0)} Cr`, `Monthly RSI &gt; ${c.monthly_rsi_min}`,
+    `Weekly RSI &gt; ${c.weekly_rsi_min}`, `Daily RSI ${c.daily_rsi_low}–${c.daily_rsi_high}`,
+    `PE &lt; ${c.pe_max}`, `Sales growth &gt; ${c.sales_growth_min}%`,
+    `Profit growth &gt; ${c.profit_growth_min}%`, `Debt/Equity &lt; ${c.debt_to_equity_max}`
+  ].map(t => `<span class="chip">${t}</span>`).join("");
+}
+
+function rsiBox(lbl, v){
+  const w = Math.max(0, Math.min(100, v || 0));
+  return `<div class="rsi"><i>${lbl}</i><b>${f(v)}</b><div class="bar"><div style="width:${w}%"></div></div></div>`;
+}
+
+function card(s, isMatch){
+  const failed = (s.failed || []).join(" ");
+  const ko = k => failed.includes(k) ? "ko" : "";
+  const chg = s.change_pct;
+  return `<div class="card ${isMatch ? "match" : ""}">
+    <div class="top">
+      <div><div class="sym">${s.symbol}</div><div class="nm" title="${s.name}">${s.name}</div>
+        <div class="tags">${(s.groups||[]).map(g=>`<span class="tag">${g==="FNO"?"F&O":"N500"}</span>`).join("")}</div></div>
+      <div class="px">₹${f(s.price,2)}<div class="${chg>=0?"up":"dn"}" style="font-size:12px">${chg>=0?"▲":"▼"} ${f(Math.abs(chg),2,"%")}</div></div>
+    </div>
+    <div class="rsis">${rsiBox("RSI Daily", s.rsi_d)}${rsiBox("RSI Weekly", s.rsi_w)}${rsiBox("RSI Monthly", s.rsi_m)}</div>
+    <div class="fund">
+      <div class="${ko("MCap")}"><i>MCap Cr</i><b>${f(s.mcap_cr,0)}</b></div>
+      <div class="${ko("PE")}"><i>P/E</i><b>${f(s.pe)}</b></div>
+      <div class="${ko("Sales")}"><i>Sales gr</i><b>${f(s.sales_g,0,"%")}</b></div>
+      <div class="${ko("Profit")}"><i>Profit gr</i><b>${f(s.profit_g,0,"%")}</b></div>
+      <div class="${ko("D/E")}"><i>D/E</i><b>${f(s.de,2)}</b></div>
+    </div>
+    ${s.failed ? `<div class="fail">✗ ${s.failed.join(" · ")}</div>` : ""}
+    <div class="links">
+      <a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s.symbol)}">Chart ↗</a>
+      <a target="_blank" rel="noopener" href="https://www.screener.in/company/${encodeURIComponent(s.symbol)}/">Screener ↗</a>
+      <a target="_blank" rel="noopener" href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(s.symbol)}">NSE ↗</a>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const d = data;
+  if(d.pending){
+    $("meta").innerHTML = "Waiting for the first scan. Run it from the <b>Actions</b> tab on GitHub, or wait for 4:15 PM IST on a market day.";
+    $("stats").innerHTML = ""; $("matches").innerHTML = `<div class="empty">No results yet.</div>`;
+    $("near").innerHTML = ""; $("chips").innerHTML = d.filters ? chips(d.filters) : ""; return;
+  }
+  const dd = new Date(d.data_date + "T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+  const ra = new Date(d.run_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+  $("meta").innerHTML = `Market data of <b>${dd}</b> · ran ${ra} IST`;
+  $("stats").innerHTML = [
+    ["Stocks in list", d.universe], ["Scanned", d.scanned],
+    ["Passed RSI rules", d.rsi_pass], ["Passed all rules", d.matches.length, "hi"]
+  ].map(([l,v,c]) => `<div class="stat ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("chips").innerHTML = chips(d.filters);
+  const q = $("q").value.trim().toUpperCase();
+  const m = d.matches.filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
+  const n = d.near_misses.filter(s => !q || s.symbol.includes(q) || (s.name||"").toUpperCase().includes(q));
+  $("mcount").textContent = m.length + " stock" + (m.length === 1 ? "" : "s");
+  $("matches").innerHTML = m.length ? m.map(s => card(s, true)).join("") : `<div class="empty">No stock met every rule on this day.</div>`;
+  $("near").innerHTML = n.length ? n.map(s => card(s, false)).join("") : `<div class="empty">None.</div>`;
+  const wk = d.week_counts || [];
+  $("weekbox").hidden = !wk.length;
+  $("week").innerHTML = wk.map(([s,c]) => `<span>${s} <b>×${c}</b></span>`).join("");
+}
+
+$("q").oninput = () => data && render();
+init();
+</script>
+</body>
+</html>
