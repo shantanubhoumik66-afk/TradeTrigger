@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-17T22:28:35+05:30",
+ "updated": "2026-12-18T22:01:30+05:30",
  "days": [
+  {
+   "date": "2026-12-18",
+   "backtest": false,
+   "matches": []
+  },
   {
    "date": "2026-12-17",
    "backtest": false,
@@ -259,8 +264,8 @@
      "symbol": "CAPLIPOINT",
      "price": 2631.9,
      "fno": false,
-     "latest": 2113.4,
-     "since_pct": -19.7
+     "latest": 2042.2,
+     "since_pct": -22.41
     }
    ]
   },
@@ -287,8 +292,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11281.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -8.6
+     "latest": 10351.0,
+     "since_pct": -8.24
     }
    ]
   },
@@ -305,8 +310,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11400.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -9.55
+     "latest": 10351.0,
+     "since_pct": -9.2
     }
    ]
   },
@@ -318,8 +323,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11363.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -9.26
+     "latest": 10351.0,
+     "since_pct": -8.91
     }
    ]
   },
@@ -331,8 +336,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11460.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -10.03
+     "latest": 10351.0,
+     "since_pct": -9.68
     }
    ]
   },
@@ -344,8 +349,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11414.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -9.66
+     "latest": 10351.0,
+     "since_pct": -9.31
     }
    ]
   },
@@ -357,8 +362,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11500.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -10.34
+     "latest": 10351.0,
+     "since_pct": -9.99
     }
    ]
   },
@@ -370,8 +375,8 @@
      "symbol": "OFSS",
      "price": 11510.0,
      "fno": true,
-     "latest": 9270.0,
-     "since_pct": -19.46
+     "latest": 9378.0,
+     "since_pct": -18.52
     }
    ]
   },
@@ -383,8 +388,8 @@
      "symbol": "BAJAJ-AUTO",
      "price": 11424.0,
      "fno": true,
-     "latest": 10311.0,
-     "since_pct": -9.74
+     "latest": 10351.0,
+     "since_pct": -9.39
     }
    ]
   },
@@ -396,8 +401,8 @@
      "symbol": "KARURVYSYA",
      "price": 333.8,
      "fno": true,
-     "latest": 327.15,
-     "since_pct": -1.99
+     "latest": 331.4,
+     "since_pct": -0.72
     }
    ]
   },
@@ -424,8 +429,8 @@
      "symbol": "MINDACORP",
      "price": 695.55,
      "fno": false,
-     "latest": 801.3,
-     "since_pct": 15.2
+     "latest": 829.4,
+     "since_pct": 19.24
     }
    ]
   },
@@ -437,8 +442,8 @@
      "symbol": "AJANTPHARM",
      "price": 3464.8,
      "fno": false,
-     "latest": 3329.7,
-     "since_pct": -3.9
+     "latest": 3357.3,
+     "since_pct": -3.1
     }
    ]
   },
@@ -455,8 +460,8 @@
      "symbol": "AEGISLOG",
      "price": 1241.8,
      "fno": false,
-     "latest": 1396.3,
-     "since_pct": 12.44
+     "latest": 1468.6,
+     "since_pct": 18.26
     }
    ]
   },
@@ -473,8 +478,8 @@
      "symbol": "GRANULES",
      "price": 828.5,
      "fno": false,
-     "latest": 849.75,
-     "since_pct": 2.56
+     "latest": 872.05,
+     "since_pct": 5.26
     }
    ]
   },
@@ -491,15 +496,15 @@
      "symbol": "GRANULES",
      "price": 832.3,
      "fno": false,
-     "latest": 849.75,
-     "since_pct": 2.1
+     "latest": 872.05,
+     "since_pct": 4.78
     },
     {
      "symbol": "MINDACORP",
      "price": 690.65,
      "fno": false,
-     "latest": 801.3,
-     "since_pct": 16.02
+     "latest": 829.4,
+     "since_pct": 20.09
     }
    ]
   },
@@ -511,8 +516,8 @@
      "symbol": "GRANULES",
      "price": 828.2,
      "fno": false,
-     "latest": 849.75,
-     "since_pct": 2.6
+     "latest": 872.05,
+     "since_pct": 5.29
     }
    ]
   },
@@ -524,8 +529,8 @@
      "symbol": "CAPLIPOINT",
      "price": 2467.99,
      "fno": false,
-     "latest": 2113.4,
-     "since_pct": -14.37
+     "latest": 2042.2,
+     "since_pct": -17.25
     }
    ]
   },
@@ -547,8 +552,8 @@
      "symbol": "ZYDUSLIFE",
      "price": 1107.7,
      "fno": true,
-     "latest": 1333.5,
-     "since_pct": 20.38
+     "latest": 1339.3,
+     "since_pct": 20.91
     }
    ]
   },
@@ -565,8 +570,8 @@
      "symbol": "EMCURE",
      "price": 1870.86,
      "fno": false,
-     "latest": 2207.5,
-     "since_pct": 17.99
+     "latest": 2324.8,
+     "since_pct": 24.26
     }
    ]
   },
@@ -578,8 +583,8 @@
      "symbol": "EMCURE",
      "price": 1870.26,
      "fno": false,
-     "latest": 2207.5,
-     "since_pct": 18.03
+     "latest": 2324.8,
+     "since_pct": 24.3
     }
    ]
   },
@@ -601,8 +606,8 @@
      "symbol": "CAPLIPOINT",
      "price": 2468.59,
      "fno": false,
-     "latest": 2113.4,
-     "since_pct": -14.39
+     "latest": 2042.2,
+     "since_pct": -17.27
     }
    ]
   },
@@ -649,8 +654,8 @@
      "symbol": "GRANULES",
      "price": 824.65,
      "fno": false,
-     "latest": 849.75,
-     "since_pct": 3.04
+     "latest": 872.05,
+     "since_pct": 5.75
     }
    ]
   },
@@ -662,8 +667,8 @@
      "symbol": "HFCL",
      "price": 184.52,
      "fno": false,
-     "latest": 176.66,
-     "since_pct": -4.26
+     "latest": 180.08,
+     "since_pct": -2.41
     }
    ]
   },
@@ -675,8 +680,8 @@
      "symbol": "HFCL",
      "price": 193.38,
      "fno": false,
-     "latest": 176.66,
-     "since_pct": -8.65
+     "latest": 180.08,
+     "since_pct": -6.88
     }
    ]
   },
@@ -688,15 +693,15 @@
      "symbol": "HFCL",
      "price": 188.21,
      "fno": false,
-     "latest": 176.66,
-     "since_pct": -6.14
+     "latest": 180.08,
+     "since_pct": -4.32
     },
     {
      "symbol": "ZYDUSLIFE",
      "price": 1099.2,
      "fno": true,
-     "latest": 1333.5,
-     "since_pct": 21.32
+     "latest": 1339.3,
+     "since_pct": 21.84
     }
    ]
   },
@@ -708,8 +713,8 @@
      "symbol": "HFCL",
      "price": 192.36,
      "fno": false,
-     "latest": 176.66,
-     "since_pct": -8.16
+     "latest": 180.08,
+     "since_pct": -6.38
     }
    ]
   },
@@ -721,15 +726,15 @@
      "symbol": "HFCL",
      "price": 196.67,
      "fno": false,
-     "latest": 176.66,
-     "since_pct": -10.17
+     "latest": 180.08,
+     "since_pct": -8.44
     },
     {
      "symbol": "OFSS",
      "price": 10652.0,
      "fno": true,
-     "latest": 9270.0,
-     "since_pct": -12.97
+     "latest": 9378.0,
+     "since_pct": -11.96
     }
    ]
   },
@@ -741,15 +746,15 @@
      "symbol": "ADANIPORTS",
      "price": 1778.5,
      "fno": true,
-     "latest": 1832.2,
-     "since_pct": 3.02
+     "latest": 1825.4,
+     "since_pct": 2.64
     },
     {
      "symbol": "MINDACORP",
      "price": 657.01,
      "fno": false,
-     "latest": 801.3,
-     "since_pct": 21.96
+     "latest": 829.4,
+     "since_pct": 26.24
     }
    ]
   },

@@ -1,10 +1,10 @@
 {
  "app": "TradeTrigger",
  "mode": "daily",
- "run_at": "2026-12-17T22:27:52+05:30",
- "data_date": "2026-12-17",
+ "run_at": "2026-12-18T22:00:39+05:30",
+ "data_date": "2026-12-18",
  "universe": 501,
- "scanned": 500,
+ "scanned": 499,
  "errors": 0,
  "rsi_pass": 0,
  "filters": {
@@ -27,10 +27,10 @@
  "matches": [],
  "near_misses": [],
  "funnel": {
-  "monthly": 125,
-  "weekly": 109,
-  "daily": 127,
-  "monthly_weekly": 83,
+  "monthly": 126,
+  "weekly": 115,
+  "daily": 120,
+  "monthly_weekly": 87,
   "all_rsi": 0
  },
  "almost": [
@@ -40,26 +40,12 @@
    "groups": [
     "NIFTY500"
    ],
-   "price": 1303.2,
-   "change_pct": -0.25,
-   "rsi_d": 49.5,
-   "rsi_w": 67.0,
-   "rsi_m": 73.7,
-   "gap": 4.5
-  },
-  {
-   "symbol": "PNB",
-   "name": "Punjab National Bank",
-   "groups": [
-    "NIFTY500",
-    "FNO"
-   ],
-   "price": 143.86,
-   "change_pct": 0.53,
-   "rsi_d": 49.7,
+   "price": 1283.0,
+   "change_pct": -1.55,
+   "rsi_d": 45.6,
    "rsi_w": 64.4,
-   "rsi_m": 67.0,
-   "gap": 4.7
+   "rsi_m": 72.0,
+   "gap": 0.6
   },
   {
    "symbol": "ABDL",
@@ -67,25 +53,79 @@
    "groups": [
     "NIFTY500"
    ],
-   "price": 810.25,
-   "change_pct": -2.5,
-   "rsi_d": 50.0,
-   "rsi_w": 63.6,
-   "rsi_m": 70.6,
-   "gap": 5.0
+   "price": 797.2,
+   "change_pct": -1.61,
+   "rsi_d": 46.8,
+   "rsi_w": 61.7,
+   "rsi_m": 69.5,
+   "gap": 1.8
   },
   {
-   "symbol": "EMCURE",
-   "name": "Emcure Pharmaceuticals Ltd.",
+   "symbol": "PHOENIXLTD",
+   "name": "Phoenix Mills Ltd.",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 2201.4,
+   "change_pct": -4.54,
+   "rsi_d": 47.2,
+   "rsi_w": 60.7,
+   "rsi_m": 67.2,
+   "gap": 2.2
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "name": "Dr. Lal Path Labs Ltd.",
    "groups": [
     "NIFTY500"
    ],
-   "price": 2207.5,
-   "change_pct": 1.35,
-   "rsi_d": 50.5,
-   "rsi_w": 62.4,
-   "rsi_m": 73.3,
-   "gap": 5.5
+   "price": 1985.9,
+   "change_pct": -1.39,
+   "rsi_d": 48.0,
+   "rsi_w": 62.8,
+   "rsi_m": 63.7,
+   "gap": 3.0
+  },
+  {
+   "symbol": "GLAND",
+   "name": "Gland Pharma Ltd.",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 3349.5,
+   "change_pct": -0.11,
+   "rsi_d": 51.8,
+   "rsi_w": 68.8,
+   "rsi_m": 71.9,
+   "gap": 6.8
+  },
+  {
+   "symbol": "ASAHIINDIA",
+   "name": "Asahi India Glass Ltd.",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 1167.2,
+   "change_pct": -0.26,
+   "rsi_d": 51.9,
+   "rsi_w": 68.3,
+   "rsi_m": 68.6,
+   "gap": 6.9
+  },
+  {
+   "symbol": "UNIONBANK",
+   "name": "Union Bank of India",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 206.5,
+   "change_pct": 3.8,
+   "rsi_d": 52.1,
+   "rsi_w": 62.0,
+   "rsi_m": 66.6,
+   "gap": 7.1
   },
   {
    "symbol": "VIJAYA",
@@ -93,12 +133,26 @@
    "groups": [
     "NIFTY500"
    ],
-   "price": 1565.3,
-   "change_pct": 0.3,
-   "rsi_d": 51.1,
-   "rsi_w": 60.1,
-   "rsi_m": 70.4,
-   "gap": 6.1
+   "price": 1573.2,
+   "change_pct": 0.5,
+   "rsi_d": 52.2,
+   "rsi_w": 60.8,
+   "rsi_m": 70.9,
+   "gap": 7.2
+  },
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank Ltd.",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 1636.3,
+   "change_pct": -1.4,
+   "rsi_d": 54.1,
+   "rsi_w": 68.5,
+   "rsi_m": 66.3,
+   "gap": 9.1
   },
   {
    "symbol": "INDHOTEL",
@@ -107,106 +161,39 @@
     "NIFTY500",
     "FNO"
    ],
-   "price": 892.3,
-   "change_pct": -1.62,
-   "rsi_d": 51.2,
-   "rsi_w": 68.3,
-   "rsi_m": 69.7,
-   "gap": 6.2
+   "price": 904.7,
+   "change_pct": 1.39,
+   "rsi_d": 55.3,
+   "rsi_w": 71.4,
+   "rsi_m": 70.6,
+   "gap": 10.3
   },
   {
-   "symbol": "BANKINDIA",
-   "name": "Bank of India",
+   "symbol": "GABRIEL",
+   "name": "Gabriel India Ltd.",
    "groups": [
-    "NIFTY500",
-    "FNO"
+    "NIFTY500"
    ],
-   "price": 164.82,
+   "price": 1520.7,
    "change_pct": 0.93,
-   "rsi_d": 51.7,
-   "rsi_w": 61.2,
-   "rsi_m": 64.5,
-   "gap": 6.7
+   "rsi_d": 56.1,
+   "rsi_w": 60.6,
+   "rsi_m": 71.8,
+   "gap": 11.1
   },
   {
-   "symbol": "GLAND",
-   "name": "Gland Pharma Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 3353.1,
-   "change_pct": 0.75,
-   "rsi_d": 52.1,
-   "rsi_w": 68.8,
-   "rsi_m": 72.0,
-   "gap": 7.1
-  },
-  {
-   "symbol": "ASAHIINDIA",
-   "name": "Asahi India Glass Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 1170.2,
-   "change_pct": -3.7,
-   "rsi_d": 52.5,
-   "rsi_w": 68.7,
-   "rsi_m": 68.8,
-   "gap": 7.5
-  },
-  {
-   "symbol": "TECHM",
-   "name": "Tech Mahindra Ltd.",
+   "symbol": "PNB",
+   "name": "Punjab National Bank",
    "groups": [
     "NIFTY500",
     "FNO"
    ],
-   "price": 931.5,
-   "change_pct": -1.43,
-   "rsi_d": 53.3,
-   "rsi_w": 65.6,
-   "rsi_m": 61.2,
-   "gap": 8.3
-  },
-  {
-   "symbol": "LALPATHLAB",
-   "name": "Dr. Lal Path Labs Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 2013.9,
-   "change_pct": -0.29,
-   "rsi_d": 53.3,
-   "rsi_w": 65.5,
-   "rsi_m": 65.0,
-   "gap": 8.3
-  },
-  {
-   "symbol": "PTCIL",
-   "name": "PTC Industries Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 25475.0,
-   "change_pct": 0.83,
-   "rsi_d": 53.9,
-   "rsi_w": 62.3,
-   "rsi_m": 74.5,
-   "gap": 8.9
-  },
-  {
-   "symbol": "MOTHERSON",
-   "name": "Samvardhana Motherson International Ltd.",
-   "groups": [
-    "NIFTY500",
-    "FNO"
-   ],
-   "price": 169.0,
-   "change_pct": 0.37,
-   "rsi_d": 54.1,
-   "rsi_w": 61.7,
-   "rsi_m": 66.5,
-   "gap": 9.1
+   "price": 148.7,
+   "change_pct": 3.36,
+   "rsi_d": 57.0,
+   "rsi_w": 69.7,
+   "rsi_m": 70.2,
+   "gap": 12.0
   },
   {
    "symbol": "PETRONET",
@@ -215,66 +202,52 @@
     "NIFTY500",
     "FNO"
    ],
-   "price": 335.5,
-   "change_pct": 2.82,
-   "rsi_d": 54.6,
-   "rsi_w": 68.2,
-   "rsi_m": 62.7,
-   "gap": 9.6
-  },
-  {
-   "symbol": "BEML",
-   "name": "BEML Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 2312.7,
-   "change_pct": -1.44,
-   "rsi_d": 54.8,
-   "rsi_w": 64.5,
-   "rsi_m": 61.6,
-   "gap": 9.8
-  },
-  {
-   "symbol": "UNOMINDA",
-   "name": "UNO Minda Ltd.",
-   "groups": [
-    "NIFTY500",
-    "FNO"
-   ],
-   "price": 1414.5,
-   "change_pct": -1.85,
-   "rsi_d": 57.2,
-   "rsi_w": 63.4,
-   "rsi_m": 63.0,
-   "gap": 12.2
-  },
-  {
-   "symbol": "AXISBANK",
-   "name": "Axis Bank Ltd.",
-   "groups": [
-    "NIFTY500",
-    "FNO"
-   ],
-   "price": 1429.7,
-   "change_pct": -0.72,
-   "rsi_d": 57.2,
-   "rsi_w": 60.6,
-   "rsi_m": 62.0,
-   "gap": 12.2
-  },
-  {
-   "symbol": "CUPID",
-   "name": "Cupid Ltd.",
-   "groups": [
-    "NIFTY500"
-   ],
-   "price": 430.95,
-   "change_pct": -3.35,
+   "price": 340.05,
+   "change_pct": 1.36,
    "rsi_d": 57.4,
    "rsi_w": 71.2,
-   "rsi_m": 96.0,
+   "rsi_m": 63.5,
    "gap": 12.4
+  },
+  {
+   "symbol": "WOCKPHARMA",
+   "name": "Wockhardt Ltd.",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 2370.4,
+   "change_pct": 5.46,
+   "rsi_d": 58.3,
+   "rsi_w": 64.5,
+   "rsi_m": 68.5,
+   "gap": 13.3
+  },
+  {
+   "symbol": "BANKINDIA",
+   "name": "Bank of India",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 171.99,
+   "change_pct": 4.35,
+   "rsi_d": 58.3,
+   "rsi_w": 67.4,
+   "rsi_m": 66.3,
+   "gap": 13.3
+  },
+  {
+   "symbol": "PVRINOX",
+   "name": "PVR INOX Ltd.",
+   "groups": [
+    "NIFTY500"
+   ],
+   "price": 1712.7,
+   "change_pct": -1.57,
+   "rsi_d": 58.8,
+   "rsi_w": 80.4,
+   "rsi_m": 69.3,
+   "gap": 13.8
   },
   {
    "symbol": "CPPLUS",
@@ -282,25 +255,53 @@
    "groups": [
     "NIFTY500"
    ],
-   "price": 4414.7,
-   "change_pct": 1.45,
-   "rsi_d": 57.9,
-   "rsi_w": 66.5,
-   "rsi_m": 90.4,
-   "gap": 12.9
+   "price": 4435.8,
+   "change_pct": 0.48,
+   "rsi_d": 58.8,
+   "rsi_w": 66.8,
+   "rsi_m": 90.5,
+   "gap": 13.8
   },
   {
-   "symbol": "BBOX",
-   "name": "Black Box Ltd.",
+   "symbol": "TECHM",
+   "name": "Tech Mahindra Ltd.",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 960.8,
+   "change_pct": 3.15,
+   "rsi_d": 59.7,
+   "rsi_w": 71.1,
+   "rsi_m": 63.3,
+   "gap": 14.7
+  },
+  {
+   "symbol": "SHRIPISTON",
+   "name": "SPR Auto Technologies Ltd.",
    "groups": [
     "NIFTY500"
    ],
-   "price": 1025.45,
-   "change_pct": -1.35,
-   "rsi_d": 58.1,
-   "rsi_w": 63.8,
-   "rsi_m": 68.6,
-   "gap": 13.1
+   "price": 4586.1,
+   "change_pct": 2.14,
+   "rsi_d": 60.0,
+   "rsi_w": 60.2,
+   "rsi_m": 72.8,
+   "gap": 15.0
+  },
+  {
+   "symbol": "360ONE",
+   "name": "360 ONE WAM Ltd.",
+   "groups": [
+    "NIFTY500",
+    "FNO"
+   ],
+   "price": 1265.0,
+   "change_pct": 0.16,
+   "rsi_d": 60.4,
+   "rsi_w": 65.0,
+   "rsi_m": 61.8,
+   "gap": 15.4
   }
  ],
  "week_counts": []
